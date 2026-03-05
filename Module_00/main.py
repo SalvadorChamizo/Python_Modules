@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+import sys
+import os
+
 """
 Helper file for Growing Code.
 
@@ -15,7 +18,7 @@ Make sure your exercise files are in the same folder as this main.py file!
 """
 
 
-def test_ft_exercise(exercise_file_name):
+def test_ft_exercise(exercise_file_name, exercise_path=None):
     """
     This function tries to run one of your exercises.
 
@@ -29,6 +32,9 @@ def test_ft_exercise(exercise_file_name):
     try:
         # Import your exercise file
         # This is like doing: import ft_plot_area
+        if exercise_path:
+            sys.path.insert(0, os.path.abspath(exercise_path))
+        
         ft_module = __import__(exercise_file_name)
 
         # Get the function from your file
@@ -102,26 +108,30 @@ def main():
     print("a - test all exercises")
     print()
 
+    exercise_path = None
+    if len(sys.argv) > 1:
+        exercise_path = sys.argv[1]
+
     choice = input("Enter your choice: ")
 
     # Test the exercise based on user choice
     if choice == "0":
-        test_ft_exercise("ft_hello_garden")
+        test_ft_exercise("ft_hello_garden", exercise_path)
     elif choice == "1":
-        test_ft_exercise("ft_plot_area")
+        test_ft_exercise("ft_plot_area", exercise_path)
     elif choice == "2":
-        test_ft_exercise("ft_harvest_total")
+        test_ft_exercise("ft_harvest_total", exercise_path)
     elif choice == "3":
-        test_ft_exercise("ft_plant_age")
+        test_ft_exercise("ft_plant_age", exercise_path)
     elif choice == "4":
-        test_ft_exercise("ft_water_reminder")
+        test_ft_exercise("ft_water_reminder", exercise_path)
     elif choice == "5":
-        test_ft_exercise("ft_count_harvest_iterative")
-        test_ft_exercise("ft_count_harvest_recursive")
+        test_ft_exercise("ft_count_harvest_iterative", exercise_path)
+        test_ft_exercise("ft_count_harvest_recursive", exercise_path)
     elif choice == "6":
-        test_ft_exercise("ft_garden_summary")
+        test_ft_exercise("ft_garden_summary", exercise_path)
     elif choice == "7":
-        test_ft_exercise("ft_seed_inventory")
+        test_ft_exercise("ft_seed_inventory", exercise_path)
     elif choice == "a":
         # Test all exercises one by one
         test_ft_exercise("ft_hello_garden")
