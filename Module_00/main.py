@@ -64,6 +64,7 @@ def test_ft_exercise(exercise_file_name, exercise_path=None):
             """   Make sure your file exists and is in the same
             folder as main.py"""
         )
+        print("""\nOr use `python3 main.py exX` to access a concrete folder""")
 
     except AttributeError:
         print(f"❌ Could not find function {exercise_file_name}() in your file")
