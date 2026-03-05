@@ -34,7 +34,7 @@ def test_ft_exercise(exercise_file_name, exercise_path=None):
         # This is like doing: import ft_plot_area
         if exercise_path:
             sys.path.insert(0, os.path.abspath(exercise_path))
-        
+
         ft_module = __import__(exercise_file_name)
 
         # Get the function from your file
